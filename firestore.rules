@@ -1,0 +1,620 @@
+// EN: Firestore security rules. Phase 1 added `users` and the `clubs` top-
+//     level document (authentication/onboarding). Phase 2 added
+//     `clubs/{clubId}/players/{playerId}` (squad data). Phase 3 added
+//     `clubs/{clubId}/tactics/{document}` (formation/lineup/auto-sub
+//     setting). Phase 4 added `clubs/{clubId}/offlineLeagueHistory/
+//     {leagueDocId}/matches/{matchId}` (played offline match records);
+//     Phase 6 additionally allows the owner to delete their own match
+//     records (league promotion cleanup — see the dedicated comment
+//     below). Phase 7 added `statsOffline`/`statsOnline` (aggregate club
+//     stats, section 7.1) and `trophies` (section 8). Phase 8/9 adds
+//     `clubs/{clubId}/wallet/current` and `clubs/{clubId}/purchases/
+//     {purchaseId}` (project doc sections 9/10/12 — packs and currency).
+//
+//     PROJECT CONSTRAINT that shapes everything below: this app runs on
+//     Firebase's free Spark plan — no billing account will ever be
+//     attached, so Cloud Functions (which require the paid Blaze plan even
+//     at zero usage, a Google infra requirement, not a Firebase pricing
+//     choice) are not available (see functions/src/index.ts's header
+//     comment). Every collection below is therefore either (a) owner
+//     read/write directly, same trust model already used for tactics/
+//     statsOffline/trophies — acceptable because this is a single-player-
+//     vs-AI game with no online opponent to be unfair to, so a self-edited
+//     value only affects its own editor's single-player games — or (b) for
+//     the one thing that genuinely can't be trusted to the client (a
+//     REAL-MONEY diamond top-up — a forged one would mean free money, not
+//     just an unfair single-player edge), protected by a field-level rule
+//     that lets the owner freely adjust softCurrency but never touch
+//     diamonds themselves: only a Cloudflare Worker (see workers/ —
+//     authenticates to Firestore as a GCP service account, which bypasses
+//     these rules the same way the Admin SDK would) can ever change
+//     diamonds, after verifying a real Google Play purchase server-side.
+// TR: Firestore güvenlik kuralları. Faz 1, authentication/onboarding için
+//     `users` ve üst seviye `clubs` dokümanını ekledi. Faz 2,
+//     `clubs/{clubId}/players/{playerId}` (kadro verisi) ekledi. Faz 3,
+//     `clubs/{clubId}/tactics/{document}` (formasyon/diziliş/oto-değişim
+//     ayarı) ekledi. Faz 4, `clubs/{clubId}/offlineLeagueHistory/
+//     {leagueDocId}/matches/{matchId}`'i (oynanmış offline maç kayıtları)
+//     ekledi; Faz 6 ayrıca sahibinin kendi maç kayıtlarını silebilmesine
+//     izin veriyor (lig terfisi temizliği — aşağıdaki özel yoruma bakın).
+//     Faz 7, `statsOffline`/`statsOnline`'ı (toplu kulüp istatistikleri,
+//     bölüm 7.1) ve `trophies`'i (bölüm 8) ekledi. Faz 8/9,
+//     `clubs/{clubId}/wallet/current` ve `clubs/{clubId}/purchases/
+//     {purchaseId}`'ı ekliyor (proje dokümanı bölüm 9/10/12 — paketler ve
+//     para birimi).
+//
+//     Aşağıdaki her şeyi şekillendiren PROJE KISITI: bu uygulama
+//     Firebase'in ücretsiz Spark planında çalışıyor — asla bir
+//     faturalandırma hesabı bağlanmayacak, bu yüzden Cloud Functions
+//     (kullanım sıfır olsa bile ücretli Blaze plan isteyen, bir Firebase
+//     fiyatlandırma tercihi değil Google altyapı gereksinimi olan özellik)
+//     kullanılamıyor (bkz. functions/src/index.ts'in başlık yorumu). Bu
+//     yüzden aşağıdaki her koleksiyon ya (a) doğrudan sahip read/write —
+//     tactics/statsOffline/trophies için zaten kullanılan aynı güven
+//     modeli — kabul edilebilir çünkü bu, haksızlık edilecek bir online
+//     rakibi olmayan tek-oyunculu-AI'ya-karşı bir oyun, bu yüzden kendi
+//     kendine düzenlenen bir değer sadece düzenleyenin kendi tek oyunculu
+//     maçlarını etkiler — ya da (b) client'a gerçekten güvenilemeyecek tek
+//     şey için (GERÇEK PARAYLA elmas yüklemesi — sahte biri bedava para
+//     demek, sadece haksız tek-oyunculu avantaj değil), sahibinin
+//     softCurrency'yi serbestçe ayarlayabildiği ama diamonds'a asla
+//     dokunamadığı bir alan seviyesi kuralıyla korunuyor: diamonds'ı
+//     sadece bir Cloudflare Worker değiştirebilir (bkz. workers/ — bir GCP
+//     servis hesabı olarak Firestore'a kimlik doğrular, bu da Admin
+//     SDK'nın yapacağı gibi bu kuralları atlar), gerçek bir Google Play
+//     satın almasını sunucu tarafında doğruladıktan sonra.
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // EN: A user may only read/create/update their own profile document.
+    //     Deleting a profile is never allowed from the client.
+    // TR: Bir kullanıcı sadece kendi profil dokümanını okuyabilir/
+    //     oluşturabilir/güncelleyebilir. Profil silme client'tan asla
+    //     yapılamaz.
+    match /users/{uid} {
+      allow read, create, update: if request.auth != null && request.auth.uid == uid;
+      allow delete: if false;
+    }
+
+    // EN: A user may only read/write their own club's top-level document
+    //     (name, currentLeague). clubId is always equal to the owner's uid
+    //     (1 user = 1 club, per the project plan). Subcollections are NOT
+    //     covered by this rule and stay denied until their own phase.
+    // TR: Bir kullanıcı sadece kendi kulübünün üst seviye dokümanını
+    //     (name, currentLeague) okuyabilir/yazabilir. clubId her zaman
+    //     sahibinin uid'sine eşittir (1 kullanıcı = 1 kulüp, proje planına
+    //     göre). Alt koleksiyonlar bu kuralın kapsamında değildir, kendi
+    //     fazlarına kadar reddedilmeye devam eder.
+    match /clubs/{clubId} {
+      allow read, create, update: if request.auth != null && request.auth.uid == clubId;
+      allow delete: if false;
+
+      // EN: Squad data — see the temporary-owner-write rationale above.
+      //     Written by SquadRepository (starter squad) and the client-side
+      //     pack-opening flow (see lib/features/shop/data/
+      //     pack_opening_service.dart).
+      // TR: Kadro verisi — yukarıdaki geçici sahip-yazma gerekçesine bakın.
+      //     SquadRepository (başlangıç kadrosu) ve client-side paket açma
+      //     akışı tarafından yazılır (bkz. lib/features/shop/data/
+      //     pack_opening_service.dart).
+      match /players/{playerId} {
+        allow read, create, update: if request.auth != null && request.auth.uid == clubId;
+        allow delete: if false;
+      }
+
+      // EN: Facility levels (Faz 13 — tesis sistemi). The level number
+      //     itself carries no economy risk on its own (it's just an
+      //     integer 1-5), so it's plain owner read/create/update, same
+      //     reasoning as tactics/players above; what actually protects the
+      //     currency an upgrade spends is the wallet rule below, which
+      //     FacilityRepository.upgradeFacility writes to in the same
+      //     transaction.
+      // TR: Tesis seviyeleri (Faz 13 — tesis sistemi). Seviye sayısının
+      //     kendisi başlı başına bir ekonomi riski taşımaz (sadece 1-5
+      //     arası bir tam sayı), bu yüzden düz sahip read/create/update,
+      //     yukarıdaki tactics/players ile aynı gerekçe; bir yükseltmenin
+      //     harcadığı para birimini asıl koruyan, FacilityRepository.
+      //     upgradeFacility'nin aynı transaction içinde yazdığı aşağıdaki
+      //     wallet kuralıdır.
+      match /facilities/{document} {
+        allow read, create, update: if request.auth != null && request.auth.uid == clubId;
+        allow delete: if false;
+      }
+
+      // EN: Training slots (Faz 18 — 4-box training system). Just which
+      //     player occupies which slot and when it completes, no economy
+      //     risk by itself (same reasoning as facilities above) — what
+      //     actually protects diamonds spent to rush a session is the
+      //     wallet rule below, which TrainingRepository.rushWithDiamonds
+      //     writes to in the same transaction.
+      // TR: Antrenman kutucukları (Faz 18 — 4 kutucuklu antrenman sistemi).
+      //     Sadece hangi oyuncunun hangi kutucukta olduğu ve ne zaman
+      //     biteceği, kendi başına bir ekonomi riski değil (yukarıdaki
+      //     facilities ile aynı gerekçe) — bir seansı hızlandırmak için
+      //     harcanan elmasları asıl koruyan, TrainingRepository.
+      //     rushWithDiamonds'ın aynı transaction içinde yazdığı aşağıdaki
+      //     wallet kuralıdır.
+      match /training/{document} {
+        allow read, create, update: if request.auth != null && request.auth.uid == clubId;
+        allow delete: if false;
+      }
+
+      // EN: Daily login reward streak (Faz 18) — just a date and a day
+      //     index, no economy risk by itself (same reasoning as
+      //     facilities/training above); the currency/player it grants is
+      //     written in the same client transaction as everything else in
+      //     this project's client-side economy (see
+      //     DailyRewardRepository.claim's header).
+      // TR: Günlük giriş ödülü serisi (Faz 18) — sadece bir tarih ve bir gün
+      //     indeksi, kendi başına bir ekonomi riski değil (yukarıdaki
+      //     facilities/training ile aynı gerekçe); verdiği para birimi/
+      //     oyuncu, bu projenin client-side ekonomisindeki her şeyle aynı
+      //     client transaction'ında yazılır (bkz.
+      //     DailyRewardRepository.claim'in başlığı).
+      match /dailyReward/{document} {
+        allow read, create, update: if request.auth != null && request.auth.uid == clubId;
+        allow delete: if false;
+      }
+
+      // EN: Achievements progress ("Başarılar" — cumulative goals/wins/
+      //     appearances/clean sheets/disciplined matches, plus which ones
+      //     have been claimed) — just counters and a claimed-id list, no
+      //     economy risk by itself (same reasoning as facilities/training/
+      //     dailyReward above); the diamonds it grants are written in the
+      //     same client transaction as everything else in this project's
+      //     client-side economy (see AchievementsRepository.claim's header).
+      // TR: Başarılar ilerlemesi (kümülatif gol/galibiyet/maç sayısı/gol
+      //     yemeden bitirilen maç/disiplinli maç, artı hangilerinin talep
+      //     edildiği) — sadece sayaçlar ve talep edilmiş id listesi, kendi
+      //     başına bir ekonomi riski değil (yukarıdaki facilities/training/
+      //     dailyReward ile aynı gerekçe); verdiği elmaslar bu projenin
+      //     client-side ekonomisindeki her şeyle aynı client transaction'ında
+      //     yazılır (bkz. AchievementsRepository.claim'in başlığı).
+      match /achievements/{document} {
+        allow read, create, update: if request.auth != null && request.auth.uid == clubId;
+        allow delete: if false;
+      }
+
+      // EN: Tactics (formation, lineup, auto-substitution timing) — purely
+      //     the owner's own setup choice, no economy implication, so full
+      //     owner read/write.
+      // TR: Taktikler (formasyon, diziliş, otomatik değişiklik zamanlaması)
+      //     — tamamen sahibinin kendi kurulum tercihi, ekonomik bir etkisi
+      //     yok, bu yüzden tam sahip read/write.
+      match /tactics/{document} {
+        allow read, create, update: if request.auth != null && request.auth.uid == clubId;
+        allow delete: if false;
+      }
+
+      // EN: Club identity (crest + home/away kits) — purely a cosmetic
+      //     choice, no economy implication, so the same low-stakes owner
+      //     read/create/update as tactics above. Deliberately NOT a
+      //     "create once" rule (no field-level lock like wallet.diamonds)
+      //     — the project owner may later add a paid "change crest/kit"
+      //     shop feature that calls this same repository method again,
+      //     and nothing here should have to change for that (see
+      //     club_identity_repository.dart's header).
+      // TR: Kulüp kimliği (amblem + ev sahibi/deplasman formaları) —
+      //     tamamen kozmetik bir seçim, ekonomik etkisi yok, bu yüzden
+      //     yukarıdaki tactics ile aynı düşük-riskli sahip read/create/
+      //     update. Bilerek "sadece bir kez oluştur" kuralı DEĞİL
+      //     (wallet.diamonds gibi alan-seviyesi bir kilit yok) — proje
+      //     sahibi ileride bu aynı repository metodunu tekrar çağıran
+      //     ücretli bir "amblem/forma değiştir" mağaza özelliği ekleyebilir,
+      //     ve bunun için burada hiçbir şeyin değişmesi gerekmemeli (bkz.
+      //     club_identity_repository.dart'ın başlığı).
+      match /identity/{document} {
+        allow read, create, update: if request.auth != null && request.auth.uid == clubId;
+        allow delete: if false;
+      }
+
+      // EN: League season (Faz 11 — the round-robin schedule/standings
+      //     that replaced the old win-count promotion placeholder). Same
+      //     low-stakes reasoning as tactics above: entirely client-
+      //     simulated (LeagueSeasonService), no economy implication, no
+      //     online opponent to be unfair to.
+      // TR: Lig sezonu (Faz 11 — eski galibiyet-sayısı terfi yer
+      //     tutucusunun yerini alan round-robin fikstür/puan durumu). Yukarıdaki
+      //     tactics ile aynı düşük-riskli gerekçe: tamamen client-simüle
+      //     edilir (LeagueSeasonService), ekonomik bir etkisi yok,
+      //     haksızlık edilecek bir online rakip yok.
+      match /leagueSeason/{document} {
+        allow read, create, update: if request.auth != null && request.auth.uid == clubId;
+        allow delete: if false;
+      }
+
+      // EN: Offline league match history (project plan section 2). The
+      //     offline match engine runs entirely client-side (see the
+      //     project plan's security architecture, section 5 — an offline
+      //     result only affects the playing user), so the owner may create
+      //     match records directly. Phase 6 revises this from the original
+      //     Phase 4 "no delete, Cloud Function only" plan: a club's own
+      //     match history per league level is small and bounded (a handful
+      //     of matches until the promotionWinThreshold is reached), so the
+      //     owner may also delete their own records — this is what
+      //     LeaguePromotionService uses to wipe the just-completed level's
+      //     history on promotion (project doc section 6). No update: a
+      //     saved match result is immutable, only removable as a whole.
+      // TR: Offline lig maç geçmişi (proje planı bölüm 2). Offline maç
+      //     motoru tamamen client-side çalışır (bkz. proje planının
+      //     güvenlik mimarisi, bölüm 5 — offline bir sonuç sadece oynayan
+      //     kullanıcıyı etkiler), bu yüzden sahibi maç kayıtlarını
+      //     doğrudan oluşturabilir. Faz 6, bunu Faz 4'ün özgün "silme yok,
+      //     sadece Cloud Function" planından revize eder: bir kulübün lig
+      //     seviyesi başına kendi maç geçmişi küçük ve sınırlıdır
+      //     (promotionWinThreshold'a ulaşana kadar birkaç maç), bu yüzden
+      //     sahibi kendi kayıtlarını da silebilir — LeaguePromotionService
+      //     bunu terfi sırasında az önce tamamlanan seviyenin geçmişini
+      //     silmek için kullanır (proje dokümanı bölüm 6). Update yok:
+      //     kaydedilmiş bir maç sonucu değişmezdir, sadece bütün olarak
+      //     kaldırılabilir.
+      match /offlineLeagueHistory/{leagueDocId}/matches/{matchId} {
+        allow read, create, delete: if request.auth != null && request.auth.uid == clubId;
+        allow update: if false;
+      }
+
+      // EN: Aggregate offline club stats (project doc section 7.1) — a
+      //     running total kept separate from offlineLeagueHistory so it
+      //     survives the history wipe on promotion. No economy
+      //     implication yet (no rewards tied to win counts), so owner
+      //     read/write for now, same reasoning as tactics/players above.
+      // TR: Toplu offline kulüp istatistikleri (proje dokümanı bölüm 7.1) —
+      //     terfideki geçmiş silmesinden etkilenmemesi için
+      //     offlineLeagueHistory'den ayrı tutulan çalışan bir toplam. Henüz
+      //     bir ekonomik etkisi yok (galibiyet sayısına bağlı ödül yok), bu
+      //     yüzden şimdilik yukarıdaki tactics/players ile aynı gerekçeyle
+      //     sahip read/write.
+      match /statsOffline/{document} {
+        allow read, create, update: if request.auth != null && request.auth.uid == clubId;
+        allow delete: if false;
+      }
+
+      // EN: Aggregate online club stats — read-only from the client (Faz
+      //     16: now a real write target, from the online matchmaking
+      //     Worker's privileged service-account access — see
+      //     workers/src/onlineMatchmaking.ts's statsOnlineTransform — which
+      //     bypasses this rule the same way it bypasses every other
+      //     server-authoritative one in this file).
+      // TR: Toplu online kulüp istatistikleri — client'tan salt okunur (Faz
+      //     16: artık gerçek bir yazma hedefi, online eşleştirme
+      //     Worker'ının ayrıcalıklı servis hesabı erişiminden — bkz.
+      //     workers/src/onlineMatchmaking.ts'in statsOnlineTransform'u —
+      //     bu dosyadaki diğer her server-authoritative kuralı atladığı
+      //     gibi bunu da atlar).
+      match /statsOnline/{document} {
+        allow read: if request.auth != null && request.auth.uid == clubId;
+        allow write: if false;
+      }
+
+      // EN: Trophy cabinet (project doc section 8). offlineCount stays
+      //     owner-writable (LeagueSeasonService increments it, no economy
+      //     implication — same low-stakes reasoning used throughout this
+      //     file). onlineCount is now (Faz 16) a real server-authoritative
+      //     target — the online matchmaking Worker increments it on a win
+      //     milestone (see ONLINE_WIN_TROPHY_MILESTONE in workers/src/
+      //     onlineMatchmaking.ts) — so it gets the exact same field-level
+      //     protection pattern as wallet.diamonds above: a client write may
+      //     never INCREASE it (`<=` on update, `== 0` on create), only the
+      //     Worker's privileged access can, but the client may still
+      //     freely rewrite offlineCount alongside an unchanged onlineCount
+      //     in the same document.
+      // TR: Kupa dolabı (proje dokümanı bölüm 8). offlineCount sahip
+      //     tarafından yazılabilir kalır (LeagueSeasonService bunu artırır,
+      //     ekonomik etkisi yok — bu dosya boyunca kullanılan aynı
+      //     düşük-riskli gerekçe). onlineCount artık (Faz 16) gerçek bir
+      //     server-authoritative hedef — online eşleştirme Worker'ı bunu
+      //     bir galibiyet dönüm noktasında artırır (bkz. workers/src/
+      //     onlineMatchmaking.ts'deki ONLINE_WIN_TROPHY_MILESTONE) — bu
+      //     yüzden yukarıdaki wallet.diamonds ile birebir aynı alan-
+      //     seviyesi koruma desenini alır: bir client yazması onu asla
+      //     ARTIRAMAZ (update'te `<=`, create'te `== 0`), sadece Worker'ın
+      //     ayrıcalıklı erişimi yapabilir, ama client aynı dokümanda
+      //     değişmemiş bir onlineCount'un yanında offlineCount'u hâlâ
+      //     serbestçe yeniden yazabilir.
+      match /trophies/{document} {
+        allow read: if request.auth != null && request.auth.uid == clubId;
+        allow create: if request.auth != null && request.auth.uid == clubId
+          && request.resource.data.get('onlineCount', 0) == 0;
+        allow update: if request.auth != null && request.auth.uid == clubId
+          && request.resource.data.get('onlineCount', 0) <= resource.data.get('onlineCount', 0);
+        allow delete: if false;
+      }
+
+      // EN: Per-club online match history (Faz 16) — a convenience copy
+      //     (same field shape as MatchResult.toFirestoreMap()) of a match
+      //     already recorded in the top-level onlineMatches collection
+      //     below, written from THIS club's perspective (homeScore always
+      //     means this club, same offline convention). Never wiped on
+      //     promotion, unlike offlineLeagueHistory — the project plan is
+      //     explicit that online history is permanent. Server-authoritative
+      //     like statsOnline above: only the matchmaking Worker writes it.
+      // TR: Kulüp başına online maç geçmişi (Faz 16) — aşağıdaki üst
+      //     seviye onlineMatches koleksiyonunda zaten kaydedilmiş bir
+      //     maçın, BU kulübün perspektifinden yazılmış kolaylık kopyası
+      //     (MatchResult.toFirestoreMap() ile aynı alan şekli; homeScore
+      //     her zaman bu kulüp anlamına gelir, aynı offline kuralı).
+      //     offlineLeagueHistory'den farklı olarak terfide asla silinmez —
+      //     proje planı online geçmişin kalıcı olduğu konusunda açık.
+      //     Yukarıdaki statsOnline gibi server-authoritative: sadece
+      //     eşleştirme Worker'ı yazar.
+      match /onlineMatchHistory/{matchId} {
+        allow read: if request.auth != null && request.auth.uid == clubId;
+        allow write: if false;
+      }
+
+      // EN: Economy wallet (project doc section 10). softCurrency (earned
+      //     by playing) is owner-writable, same low-stakes reasoning as
+      //     tactics/statsOffline above. diamonds is granted ONLY after a
+      //     Cloudflare Worker verifies a real Google Play purchase (see
+      //     workers/) — a client write can never INCREASE it, and create
+      //     requires it to start at 0 — but the client legitimately SPENDS
+      //     diamonds on its own (PackOpeningService's diamond-cost packs,
+      //     Faz 13's facility upgrades), so a client write may still
+      //     decrease it. This is the correctness fix for a bug this rule
+      //     originally had: an earlier version required update's diamonds
+      //     to exactly equal the stored value, which — undetected by the
+      //     unit tests, since fake_cloud_firestore doesn't enforce rules at
+      //     all — would have silently rejected every diamond-currency pack
+      //     purchase on real Firestore. The Worker's privileged
+      //     service-account access bypasses this rule entirely either way,
+      //     the same way the Admin SDK would.
+      // TR: Ekonomi cüzdanı (proje dokümanı bölüm 10). softCurrency
+      //     (oynayarak kazanılır) sahip tarafından yazılabilir, yukarıdaki
+      //     tactics/statsOffline ile aynı düşük-riskli gerekçeyle. diamonds
+      //     SADECE bir Cloudflare Worker gerçek bir Google Play satın
+      //     almasını doğruladıktan sonra verilir (bkz. workers/) — bir
+      //     client yazması onu asla ARTIRAMAZ, ve create'in 0'dan
+      //     başlamasını ister — ama client meşru şekilde kendi elmasını
+      //     HARCAR da (PackOpeningService'in elmas maliyetli paketleri, Faz
+      //     13'ün tesis yükseltmeleri), bu yüzden bir client yazması onu
+      //     hâlâ azaltabilir. Bu, bu kuralın önceki bir sürümünün taşıdığı
+      //     bir hatanın düzeltmesidir: update'in diamonds'ının kayıtlı
+      //     değere birebir eşit olmasını isteyen önceki hali — birim
+      //     testleri tarafından yakalanmamıştı çünkü fake_cloud_firestore
+      //     hiç kural uygulamaz — gerçek Firestore'da her elmas-para
+      //     birimli paket satın almasını sessizce reddederdi. Worker'ın
+      //     ayrıcalıklı servis hesabı erişimi, Admin SDK'nın yapacağı gibi
+      //     bu kuralı her halükarda tamamen atlar.
+      match /wallet/{document} {
+        allow read: if request.auth != null && request.auth.uid == clubId;
+        // EN: `.get('diamonds', 0)` rather than `.diamonds`: the very
+        //     first wallet write a club ever makes is typically
+        //     earnSoftCurrencyForMatch's merge write, which sets only
+        //     softCurrency — a plain `.diamonds` access would throw
+        //     ("Property diamonds is undefined") since the field isn't
+        //     present at all yet, incorrectly rejecting that legitimate
+        //     first write. Defaulting a missing field to 0 keeps the same
+        //     protection (an explicit non-zero diamonds is still
+        //     rejected) while allowing a diamonds-less create/update.
+        // TR: `.diamonds` yerine `.get('diamonds', 0)`: bir kulübün
+        //     yaptığı ilk cüzdan yazması genellikle
+        //     earnSoftCurrencyForMatch'in sadece softCurrency'yi
+        //     ayarlayan merge yazmasıdır — düz bir `.diamonds` erişimi,
+        //     alan henüz hiç mevcut olmadığından hata fırlatırdı
+        //     ("Property diamonds is undefined"), bu da o meşru ilk
+        //     yazmayı yanlışlıkla reddederdi. Eksik bir alanı 0'a
+        //     varsaymak aynı korumayı korur (açık, sıfır olmayan bir
+        //     diamonds hâlâ reddedilir) ve diamonds'sız bir
+        //     create/update'e izin verir.
+        allow create: if request.auth != null && request.auth.uid == clubId
+          && request.resource.data.get('diamonds', 0) == 0;
+        allow update: if request.auth != null && request.auth.uid == clubId
+          && request.resource.data.get('diamonds', 0) <= resource.data.get('diamonds', 0);
+        allow delete: if false;
+      }
+
+      // EN: Season pass (Faz 14 — pass sistemi). xp/claimedFreeTiers/
+      //     claimedPremiumTiers carry no economy risk on their own — a
+      //     claim's actual reward is credited to softCurrency, which the
+      //     wallet rule above already protects the way it needs (an
+      //     increase there is always allowed, same low-stakes reasoning as
+      //     every softCurrency write in this project). premiumUnlocked is
+      //     the one field here that mirrors wallet.diamonds: it must never
+      //     go from false/absent to true via a client write — only the
+      //     Cloudflare Worker may do that, after verifying a real
+      //     purchase (see workers/src/firestoreRest.ts's
+      //     grantPremiumPassUnlock). The condition below rejects exactly
+      //     that one transition and nothing else, so a client write that
+      //     merely omits premiumUnlocked (e.g. addXp's merge write) or
+      //     that resubmits its current value is unaffected.
+      // TR: Pass sistemi (Faz 14). xp/claimedFreeTiers/claimedPremiumTiers
+      //     kendi başlarına bir ekonomi riski taşımaz — bir talebin gerçek
+      //     ödülü softCurrency'ye kredilendirilir, ki yukarıdaki wallet
+      //     kuralı bunu zaten ihtiyacı olduğu şekilde korur (orada bir
+      //     artış her zaman izinlidir, bu projedeki her softCurrency
+      //     yazması ile aynı düşük-riskli gerekçe). premiumUnlocked,
+      //     burada wallet.diamonds'ı yansıtan tek alan: bir client
+      //     yazmasıyla asla false/yok'tan true'ya geçmemeli — bunu sadece
+      //     gerçek bir satın almayı doğruladıktan sonra Cloudflare Worker
+      //     yapabilir (bkz. workers/src/firestoreRest.ts'in
+      //     grantPremiumPassUnlock'ı). Aşağıdaki koşul tam olarak o tek
+      //     geçişi reddeder, başka hiçbir şeyi değil, bu yüzden sadece
+      //     premiumUnlocked'ı atlayan (örn. addXp'nin merge yazması) ya da
+      //     mevcut değerini yeniden gönderen bir client yazması
+      //     etkilenmez.
+      match /seasonPass/{document} {
+        allow read: if request.auth != null && request.auth.uid == clubId;
+        allow create: if request.auth != null && request.auth.uid == clubId
+          && request.resource.data.get('premiumUnlocked', false) == false;
+        allow update: if request.auth != null && request.auth.uid == clubId
+          && !(request.resource.data.get('premiumUnlocked', false) == true
+               && resource.data.get('premiumUnlocked', false) == false);
+        allow delete: if false;
+      }
+
+      // EN: Purchase audit trail (packs and IAP top-ups) — append-only,
+      //     read-only for the owner. Not itself a security boundary (the
+      //     wallet rule above is what actually protects diamonds); this is
+      //     just a history log, so owner-create is fine even though the
+      //     IAP-branded entries are normally written by the Worker.
+      // TR: Satın alma denetim izi (paketler ve IAP bakiye yüklemeleri) —
+      //     sadece ekleme, sahibi için salt okunur. Kendisi bir güvenlik
+      //     sınırı değil (diamonds'ı asıl koruyan yukarıdaki wallet
+      //     kuralıdır); bu sadece bir geçmiş kaydı, bu yüzden IAP etiketli
+      //     kayıtlar normalde Worker tarafından yazılsa da sahip-create
+      //     sorun değil.
+      match /purchases/{purchaseId} {
+        allow read, create: if request.auth != null && request.auth.uid == clubId;
+        allow update, delete: if false;
+      }
+
+      // EN: Faz 19 — "did I already claim my online-tournament placement
+      //     reward pack" marker + the actual reward player docs it lets the
+      //     client write (see TournamentRepository.claimRewardPack). No
+      //     economy risk on its own the way wallet.diamonds is: the
+      //     valuable currency half of a tournament reward is granted by the
+      //     Worker directly incrementing this club's own wallet (bypassing
+      //     rules the same way it always does), so this marker only gates
+      //     rolling FREE PLAYER cards — the exact same trust level this
+      //     project already gives PackOpeningService's client-rolled packs
+      //     elsewhere, same low-stakes reasoning as facilities/training/
+      //     dailyReward/achievements above.
+      // TR: Faz 19 — "online turnuva sıralama ödülü paketimi zaten talep
+      //     ettim mi" işaretçisi + client'ın yazmasına izin verdiği gerçek
+      //     ödül oyuncu dokümanları (bkz.
+      //     TournamentRepository.claimRewardPack). wallet.diamonds'ın
+      //     kendi başına taşıdığı gibi bir ekonomi riski yok: bir turnuva
+      //     ödülünün değerli para birimi yarısı, Worker'ın bu kulübün kendi
+      //     cüzdanını doğrudan artırmasıyla verilir (her zaman yaptığı gibi
+      //     kuralları atlayarak), bu yüzden bu işaretçi sadece ÜCRETSİZ
+      //     OYUNCU paketlerini zar atmayı kapılar — bu proje başka yerde
+      //     PackOpeningService'in client-tarafından zar atılan paketlerine
+      //     zaten verdiği aynı güven seviyesi, yukarıdaki facilities/
+      //     training/dailyReward/achievements ile aynı düşük-riskli gerekçe.
+      match /tournamentRewards/{document} {
+        allow read, create, update: if request.auth != null && request.auth.uid == clubId;
+        allow delete: if false;
+      }
+    }
+
+    // EN: Online matchmaking queue (Faz 16) — a TOP-LEVEL collection
+    //     (rather than nested under clubs/{clubId}) because the
+    //     matchmaking Worker needs to query "any club currently waiting,
+    //     oldest first" across every club at once (see
+    //     workers/src/firestoreRest.ts's queryOldestQueueEntries) — a
+    //     query only a top-level (or collection-group) collection can
+    //     satisfy. The document id is always the waiting club's own uid, so
+    //     "my own entry" is just `onlineMatchmakingQueue/{myUid}`. Only the
+    //     Worker ever creates/updates an entry (after successfully being
+    //     queued or matched); the owner may only read their own status and
+    //     delete their own entry directly (to leave the queue without a
+    //     round trip through the Worker — leaving a queue you're in isn't a
+    //     security-sensitive action).
+    // TR: Online eşleştirme kuyruğu (Faz 16) — clubs/{clubId} altında
+    //     değil ÜST SEVİYE bir koleksiyon, çünkü eşleştirme Worker'ının
+    //     "şu an bekleyen herhangi bir kulüp, en eskiden başlayarak"ı tüm
+    //     kulüpler genelinde tek seferde sorgulaması gerekiyor (bkz.
+    //     workers/src/firestoreRest.ts'in queryOldestQueueEntries'i) — bunu
+    //     sadece üst seviye (ya da koleksiyon-grubu) bir koleksiyon
+    //     karşılayabilir. Doküman id'si her zaman bekleyen kulübün kendi
+    //     uid'sidir, bu yüzden "kendi girdim" sadece
+    //     `onlineMatchmakingQueue/{benimUid}`'dir. Bir girdiyi sadece
+    //     Worker oluşturur/günceller (başarıyla kuyruğa alındıktan ya da
+    //     eşleştikten sonra); sahibi sadece kendi durumunu okuyabilir ve
+    //     kendi girdisini doğrudan silebilir (Worker üzerinden bir gidiş-
+    //     dönüş olmadan kuyruktan çıkmak için — içinde olduğunuz bir
+    //     kuyruktan çıkmak güvenlik açısından hassas bir aksiyon değil).
+    match /onlineMatchmakingQueue/{clubId} {
+      allow read: if request.auth != null && request.auth.uid == clubId;
+      allow create, update: if false;
+      allow delete: if request.auth != null && request.auth.uid == clubId;
+    }
+
+    // EN: Server-authoritative online match results (Faz 16) — a TOP-LEVEL
+    //     collection holding one shared document per match (both clubs'
+    //     ids, both scores, both stat blocks), written once by the
+    //     matchmaking Worker and never by a client. Each club's
+    //     clubs/{clubId}/onlineMatchHistory/{matchId} above is the
+    //     per-club convenience copy the app's UI actually reads from; this
+    //     collection exists mainly as the single shared source of truth the
+    //     Worker itself writes both copies from, plus an audit trail. A
+    //     club may read a match only if it was one of the two participants.
+    // TR: Server-authoritative online maç sonuçları (Faz 16) — maç başına
+    //     bir paylaşılan doküman tutan (her iki kulübün id'si, her iki
+    //     skor, her iki istatistik bloğu) ÜST SEVİYE bir koleksiyon, bir
+    //     kez eşleştirme Worker'ı tarafından yazılır, asla bir client
+    //     tarafından değil. Yukarıdaki her kulübün
+    //     clubs/{clubId}/onlineMatchHistory/{matchId}'i, uygulamanın
+    //     UI'ının gerçekte okuduğu kulüp-başına kolaylık kopyasıdır; bu
+    //     koleksiyon esasen Worker'ın kendisinin her iki kopyayı da
+    //     yazdığı tek paylaşılan gerçek kaynağı, artı bir denetim izi
+    //     olarak var olur. Bir kulüp bir maçı sadece iki katılımcıdan
+    //     biriyse okuyabilir.
+    match /onlineMatches/{matchId} {
+      allow read: if request.auth != null
+        && (request.auth.uid == resource.data.clubAId || request.auth.uid == resource.data.clubBId);
+      allow write: if false;
+    }
+
+    // EN: Faz 19 — the online TOURNAMENT (replaces Faz 16's
+    //     onlineMatchmakingQueue/onlineMatches above as "the" online mode —
+    //     those two collections are left as-is, unreachable dead schema,
+    //     rather than deleted; see workers/src/tournament.ts's header for
+    //     the full design). A TOP-LEVEL collection for the same reason
+    //     onlineMatchmakingQueue is: the Worker needs to query/pair across
+    //     every club at once, which only a top-level (or collection-group)
+    //     collection can satisfy. Entirely Worker-written — see
+    //     tournament.ts's registerForTournament/advanceTournament — a
+    //     client can never legitimately write its own bracket placement,
+    //     match outcome, or season phase any more than it could forge an
+    //     IAP receipt.
+    //     - tournamentSeasons/{seasonId}: phase/schedule state (status,
+    //       registration window, bracketSize, currentRound,
+    //       roundScheduleAt, winnerId/runnerUpId). Readable by any signed-in
+    //       club — non-sensitive shared tournament state, needed by every
+    //       club's screen to know what phase the current cycle is in.
+    //     - .../registrations/{clubId}: one club's entry for that season.
+    //       Owner-read-only, same reasoning as onlineMatchmakingQueue above
+    //       (only the registering club needs to know "am I in").
+    //     - .../matches/{matchId}: one bracket pairing. Readable only by its
+    //       two participants — same pattern as onlineMatches above (a club
+    //       only ever needs its own matches, not the whole bracket).
+    // TR: Faz 19 — online TURNUVA (yukarıdaki Faz 16'nın
+    //     onlineMatchmakingQueue/onlineMatches'ının "asıl" online mod olarak
+    //     yerini alır — bu iki koleksiyon silinmek yerine olduğu gibi,
+    //     erişilemez ölü şema olarak bırakıldı; tam tasarım için
+    //     workers/src/tournament.ts'in başlığına bakın). onlineMatchmakingQueue
+    //     ile aynı sebepten ÜST SEVİYE bir koleksiyon: Worker'ın tüm
+    //     kulüpler genelinde tek seferde sorgulaması/eşleştirmesi
+    //     gerekiyor, ki bunu sadece üst seviye (ya da koleksiyon-grubu) bir
+    //     koleksiyon karşılayabilir. Tamamen Worker tarafından yazılır —
+    //     bkz. tournament.ts'in registerForTournament/advanceTournament'ı —
+    //     bir client kendi braket yerleşimini, maç sonucunu ya da sezon
+    //     fazını, sahte bir IAP makbuzu oluşturamayacağından daha fazla
+    //     meşru şekilde yazamaz.
+    //     - tournamentSeasons/{seasonId}: faz/program durumu (status, kayıt
+    //       penceresi, bracketSize, currentRound, roundScheduleAt,
+    //       winnerId/runnerUpId). Herhangi bir giriş yapmış kulüp tarafından
+    //       okunabilir — hassas olmayan paylaşılan turnuva durumu, her
+    //       kulübün ekranının mevcut döngünün hangi fazda olduğunu bilmesi
+    //       için gerekli.
+    //     - .../registrations/{clubId}: bir kulübün o sezon için kaydı.
+    //       Sadece sahip-okuma, yukarıdaki onlineMatchmakingQueue ile aynı
+    //       gerekçe (sadece kayıt olan kulübün "içinde miyim"i bilmesi
+    //       gerekir).
+    //     - .../matches/{matchId}: bir braket eşleşmesi. Sadece iki
+    //       katılımcısı tarafından okunabilir — yukarıdaki onlineMatches ile
+    //       aynı desen (bir kulübün sadece kendi maçlarına ihtiyacı vardır,
+    //       tüm braket'e değil).
+    match /tournamentSeasons/{seasonId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+
+      match /registrations/{clubId} {
+        allow read: if request.auth != null && request.auth.uid == clubId;
+        allow write: if false;
+      }
+
+      match /matches/{matchId} {
+        allow read: if request.auth != null
+          && (request.auth.uid == resource.data.clubAId || request.auth.uid == resource.data.clubBId);
+        allow write: if false;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

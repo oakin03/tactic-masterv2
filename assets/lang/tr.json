@@ -1,0 +1,415 @@
+{
+  "common": {
+    "app_name": "Tactic Master",
+    "confirm": "Onayla",
+    "cancel": "İptal",
+    "back": "Geri",
+    "next": "Sonraki",
+    "skip": "Atla",
+    "close": "Kapat",
+    "loading": "Yükleniyor...",
+    "error_generic": "Bir hata oluştu, lütfen tekrar deneyin.",
+    "coming_soon": "Bu özellik yakında eklenecek."
+  },
+  "auth": {
+    "continue_with_google": "Google Play ile Devam Et",
+    "continue_as_guest": "Misafir olarak devam et",
+    "link_google_account": "Google ile Bağlan",
+    "sign_in_failed": "Giriş yapılamadı, lütfen tekrar deneyin."
+  },
+  "club_setup": {
+    "title": "Kulübünüzün adını belirleyin",
+    "name_hint": "Kulüp adı",
+    "confirm": "Devam Et"
+  },
+  "club_identity": {
+    "logo_title": "Logonu Oluştur",
+    "kit_title": "Formanı Oluştur",
+    "design": "Logo Tasarımı",
+    "pattern": "Desen",
+    "color1": "Renk 1",
+    "color2": "Renk 2",
+    "home_kit": "Ev Sahibi Forması",
+    "away_kit": "Deplasman Forması",
+    "finish": "Bitir"
+  },
+  "tutorial": {
+    "skip": "Eğitimi Geç",
+    "next": "Sonraki",
+    "done": "Anladım",
+    "steps": {
+      "tactics": {
+        "title": "Taktik Ekranı",
+        "description": "Burada dizilişini belirler, oyuncularını sürükle-bırak ile değiştirir ve otomatik oyuncu değişikliği ayarlarını yönetirsin."
+      },
+      "match": {
+        "title": "Maç Ekranı",
+        "description": "Maç sırasında saha, kondisyon ve istatistik sekmeleri arasında geçiş yapabilir, istersen maçı izlemeden atlayabilirsin."
+      },
+      "fixtures": {
+        "title": "Fikstür",
+        "description": "Oynadığın ve oynayacağın maçları buradan takip eder, geçmiş maçların detaylarını inceleyebilirsin."
+      },
+      "shop": {
+        "title": "Mağaza",
+        "description": "Yeni oyuncular içeren paketleri elmas veya gerçek parayla satın alabilirsin."
+      }
+    }
+  },
+  "home": {
+    "title": "Ana Sayfa",
+    "league_label": "Lig",
+    "squad_label": "Kadro",
+    "nav": {
+      "home": "Ana Sayfa",
+      "tactics": "Taktik",
+      "fixtures": "Fikstür",
+      "club": "Kulüp",
+      "shop": "Mağaza"
+    }
+  },
+  "leagues": {
+    "bronze": "Bronze",
+    "silver": "Silver",
+    "gold": "Gold",
+    "platinum": "Platinum"
+  },
+  "league_overview": {
+    "title": "Lig Genel Bakışı",
+    "subtitle": "Zirveye kadar tüm ligler ve 1.lik/2.lik ödülleri. Ne kadar ilerleyebileceğini keşfet.",
+    "you_are_here": "Buradasın",
+    "first_place": "1.lik",
+    "second_place": "2.lik",
+    "pack_reward": "{count} Oyuncu Paketi"
+  },
+  "tactics": {
+    "title": "Taktik",
+    "formation": "Diziliş",
+    "select_formation": "Formasyon Seç",
+    "bench": "Yedekler",
+    "reserve": "Kadro Dışı",
+    "settings_button": "Taktik",
+    "save_success": "Diziliş kaydedildi.",
+    "save_failed": "Diziliş kaydedilemedi, lütfen tekrar deneyin.",
+    "auto_sub": {
+      "title": "Otomatik Oyuncu Değişikliği",
+      "early": "Erken",
+      "late": "Geç",
+      "none": "Hiç"
+    },
+    "aggression": {
+      "title": "Sertlik",
+      "gentle": "Hafif",
+      "balanced": "Orta",
+      "hard": "Sert"
+    },
+    "mentality": {
+      "title": "Mentalite",
+      "attacking": "Hücum",
+      "balanced": "Dengeli",
+      "possession": "Topa Sahip Ol",
+      "counter": "Kontra",
+      "park_the_bus": "Kaleye Otobüs Çek"
+    },
+    "pressing": {
+      "title": "Pres",
+      "low": "Az",
+      "medium": "Orta",
+      "high": "Çok"
+    },
+    "passing_style": {
+      "title": "Pas Stili",
+      "short": "Kısa",
+      "medium": "Orta",
+      "long": "Uzun"
+    },
+    "condition": "Kondisyon",
+    "select_tactic": "Taktik Seç",
+    "settings": {
+      "title": "Taktik Ayarları"
+    },
+    "wrong_position_warning": "Oyuncu yanlış pozisyonda"
+  },
+  "match": {
+    "tabs": {
+      "pitch": "Saha",
+      "condition": "Kondisyon",
+      "stats": "İstatistik"
+    },
+    "skip": "Atla",
+    "leave": "Maçtan Çık",
+    "start": "Maça Başla",
+    "pre_match": {
+      "title": "Maç Öncesi",
+      "your_lineup": "Dizilişin",
+      "opponent": "Rakip",
+      "versus": "rakip",
+      "round": "{round}. Hafta",
+      "home_venue": "Ev Sahibi",
+      "away_venue": "Deplasman"
+    },
+    "full_time": "Maç Sonu",
+    "no_events_yet": "Henüz olay yok.",
+    "promoted": "Tebrikler! {league} {level} liğine yükseldiniz.",
+    "relegated": "Küme düştünüz: {league} {level}.",
+    "season_ended": "Sezon bitti, yeni sezon başlıyor.",
+    "momentum_label": "Gol İhtimali",
+    "speed": {
+      "title": "Hız"
+    },
+    "mid_match_tactics": {
+      "title": "Maç İçi Taktik",
+      "apply": "Uygula",
+      "note": "Bu değişiklik sadece görsel diziliş için geçerlidir; bu maçın sonucunu etkilemez."
+    }
+  },
+  "player_profile": {
+    "age": "Yaş",
+    "stamina": "Kondisyon",
+    "potential": "Potansiyel",
+    "level": "Seviye",
+    "career_title": "Kariyer İstatistikleri",
+    "appearances": "Maç",
+    "goals": "Gol",
+    "yellow_cards": "Sarı Kart",
+    "red_cards": "Kırmızı Kart",
+    "xp_title": "Gelişim",
+    "xp_progress": "%current / %total XP",
+    "attributes_title": "Özellikler",
+    "attr_pace": "Hız",
+    "attr_shot_power": "Şut Gücü",
+    "attr_passing": "Pas",
+    "attr_strength": "Güç",
+    "attr_heading": "Kafa Vuruşu",
+    "attr_defending": "Savunma",
+    "attr_dribbling": "Dribbling",
+    "attr_stamina": "Dayanıklılık",
+    "attr_work_rate": "Çalışkanlık",
+    "attr_injury_risk": "Sakatlık Riski",
+    "attr_aggression": "Agresiflik",
+    "attr_height": "Boy",
+    "attr_reflexes": "Refleks",
+    "attr_positioning": "Pozisyon Alma",
+    "attr_saving": "Kurtarış",
+    "attr_jumping": "Zıplama",
+    "attr_one_on_ones": "Bire Bir",
+    "attr_long_passing": "Uzun Pas"
+  },
+  "home_dashboard": {
+    "quick_actions": "Hızlı İşlemler",
+    "play_match": "Maç Oyna",
+    "play_online": "Online Turnuva"
+  },
+  "online_match": {
+    "title": "Online Maç",
+    "intro": "Başka bir oyuncuya karşı eşleş. Maç sunucuda hesaplanır ve doğrudan sonuç olarak gösterilir.",
+    "search_button": "Rakip Ara",
+    "searching": "Rakip aranıyor...",
+    "search_failed": "Eşleşme başarısız, lütfen tekrar deneyin."
+  },
+  "stats": {
+    "possession": "Top Hakimiyeti",
+    "shots": "Şut",
+    "shots_on_target": "İsabetli Şut",
+    "xg": "xG",
+    "fouls": "Faul",
+    "yellow_cards": "Sarı Kart",
+    "red_cards": "Kırmızı Kart",
+    "offside": "Ofsayt",
+    "corner": "Korner"
+  },
+  "fixtures": {
+    "title": "Fikstür",
+    "schedule_tab": "Fikstür",
+    "standings_tab": "Puan Durumu",
+    "overview": "Genel Bakış",
+    "statistics": "İstatistik",
+    "no_matches_yet": "Henüz oynanmış maç yok.",
+    "not_played_yet": "Oynanmadı",
+    "win_badge": "G",
+    "draw_badge": "B",
+    "loss_badge": "M",
+    "home_venue_short": "İ",
+    "away_venue_short": "D"
+  },
+  "standings": {
+    "rank": "Sıra",
+    "team": "Takım",
+    "played": "O",
+    "won": "G",
+    "drawn": "B",
+    "lost": "M",
+    "goals_for": "A",
+    "goals_against": "Y",
+    "goal_difference": "Av",
+    "points": "P"
+  },
+  "club_overview": {
+    "title": "Kulüp Genel Bakış",
+    "offline": "Offline",
+    "online": "Online",
+    "total_matches": "Toplam Maç",
+    "wins": "Galibiyet",
+    "draws": "Beraberlik",
+    "losses": "Mağlubiyet",
+    "win_percentage": "Galibiyet Yüzdesi",
+    "goals_for": "Atılan Gol",
+    "goals_against": "Yenilen Gol",
+    "facilities_button": "Tesisler",
+    "league_overview_button": "Lig Genel Bakışı",
+    "achievements_button": "Başarılar",
+    "identity_title": "Kulüp Kimliği"
+  },
+  "facility": {
+    "title": "Tesisler",
+    "tab_facilities": "Tesisler",
+    "tab_training": "Antrenman",
+    "level_label": "Seviye {level}/{max}",
+    "max_level_badge": "Azami Seviye",
+    "upgrade_button": "Yükselt ({cost})",
+    "insufficient_balance": "Yetersiz bakiye.",
+    "rush_ad_button": "Reklam İzle",
+    "rush_diamonds_button": "Elmasla Bitir",
+    "types": {
+      "training_ground": {
+        "name": "Antrenman Sahası",
+        "description": "Antrenman kutucuklarını açar ve süresini kısaltır."
+      },
+      "medical_center": {
+        "name": "Sağlık Merkezi",
+        "description": "Antrenmanlardan kazanılan gelişimi artırır."
+      },
+      "pitch_quality": {
+        "name": "Saha Bakımı",
+        "description": "Ev sahibi avantajını güçlendirir."
+      },
+      "fan_zone": {
+        "name": "Taraftar Alanı",
+        "description": "Maç başına kazanılan pass XP'sini artırır."
+      },
+      "youth_academy": {
+        "name": "Gençlik Akademisi",
+        "description": "Yeni oyuncuların potansiyelini artırır."
+      },
+      "stadium": {
+        "name": "Stadyum",
+        "description": "Maç başına kulüp parası gelirini artırır."
+      }
+    }
+  },
+  "daily_reward": {
+    "title": "Günlük Ödül",
+    "claim_button": "Reklam İzle ({reward})",
+    "already_claimed": "Yarın Tekrar Gel",
+    "pack_reward": "Paket",
+    "claimed_pack": "Yeni bir oyuncu kadrona katıldı!",
+    "claimed_currency": "Günlük ödülün hesabına eklendi."
+  },
+  "training": {
+    "description": "Oyuncularını antrenmana koy, gerçek zamanda gelişim kazansınlar. Antrenmandaki bir oyuncu maça çıkamaz.",
+    "locked_slot": "Antrenman Sahası Seviye {level} gerekli",
+    "pick_player_title": "Antrenmana Gönder",
+    "start_failed": "Antrenman başlatılamadı."
+  },
+  "club_history": {
+    "title": "Kulüp Geçmişi",
+    "trophies": "Kupalar",
+    "offline_count": "Offline: {count}",
+    "online_count": "Online: {count}",
+    "no_trophies_yet": "Henüz kazanılmış bir kupa yok.",
+    "online_tournament_trophy": "Online Turnuva"
+  },
+  "shop": {
+    "title": "Mağaza",
+    "packs": "Paketler",
+    "diamonds_section": "Elmas Satın Al",
+    "club_currency": "Kulüp Parası",
+    "wallet_diamonds": "Elmas: {amount}",
+    "wallet_soft_currency": "Kulüp Parası: {amount}",
+    "buy_with_diamonds": "{amount} Elmas",
+    "buy_with_soft_currency": "{amount} Kulüp Parası",
+    "buy_with_real_money": "Satın Al",
+    "pack_player_count": "{count} Oyuncu",
+    "insufficient_balance": "Yetersiz bakiye.",
+    "pack_opened_title": "Yeni Oyuncular!",
+    "iap_unavailable": "Gerçek para ile satın alma bu cihazda kullanılamıyor.",
+    "purchase_failed": "Satın alma başarısız, lütfen tekrar deneyin.",
+    "pass_button": "Pass"
+  },
+  "season_pass": {
+    "title": "Pass",
+    "tier_progress": "Kademe {tier}/{max}",
+    "unlock_premium": "Premium'u Aç",
+    "claim_failed": "Ödül alınamadı."
+  },
+  "achievements": {
+    "title": "Başarılar",
+    "category_goals": "Gol Atma",
+    "category_wins": "Galibiyet",
+    "category_appearances": "Maç Sayısı",
+    "category_clean_sheets": "Gol Yemeden Bitirme",
+    "category_discipline": "Disiplin",
+    "desc_goals": "Toplamda {target} gol at",
+    "desc_wins": "Toplamda {target} maç kazan",
+    "desc_appearances": "Toplamda {target} maç oyna",
+    "desc_clean_sheets": "Gol yemeden {target} maç bitir",
+    "desc_discipline": "Sarı veya kırmızı kart görmeden {target} maç bitir",
+    "progress": "{current}/{target}",
+    "claim": "Talep Et",
+    "claimed": "Alındı",
+    "claim_failed": "Başarı talep edilemedi."
+  },
+  "developer": {
+    "title": "Geliştirici Araçları",
+    "not_available": "Bu ekran sadece debug build'lerde kullanılabilir.",
+    "diamonds_note": "Elmas verme burada bilerek yok — nedeni için DeveloperScreen'in başlık yorumuna bakın (Firestore kuralları debug/release build ayrımı yapamaz).",
+    "grant_soft_currency": "+1000 Kulüp Parası",
+    "grant_xp": "+500 Pass XP",
+    "reseed_squad": "Kadroya Yeni Oyuncular Ekle",
+    "set_league_title": "Lig Seviyesini Ayarla",
+    "set_league_button": "Uygula",
+    "action_done": "Yapıldı.",
+    "action_failed": "İşlem başarısız oldu."
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "language": "Dil",
+    "account": "Hesap",
+    "guest_account_notice": "Misafir hesap kullanıyorsun. Uygulama silinirse hesabına erişimini kaybedebilirsin.",
+    "link_google_success": "Hesabın Google'a bağlandı.",
+    "link_google_failed": "Google hesabına bağlanılamadı, lütfen tekrar deneyin."
+  },
+  "tournament": {
+    "title": "Online Turnuva",
+    "not_eligible_title": "Turnuvaya Henüz Katılamazsın",
+    "not_eligible_body": "Online turnuvaya sadece Platin ligine ulaşmış kulüpler katılabilir. Şu anki liginiz: {league}.",
+    "registration_section_title": "Turnuva Kaydı",
+    "intro": "Tek eleme usulü bir online turnuva. Kayıtlar her pazar açılır, ilk maç pazartesi 08:00'de başlar; her gün 08:00 ve 20:00'de birer tur oynanır.",
+    "register_button": "Kayıt Ol",
+    "registration_reopens_in": "Kayıtlar {time} sonra yeniden açılacak.",
+    "registration_window": "Kayıt: {opens} - {closes}",
+    "already_registered": "Turnuvaya kayıtlısın.",
+    "first_match_at": "İlk maça {time} kaldı.",
+    "registration_closing": "Kayıtlar kapanıyor, lütfen biraz sonra tekrar dene.",
+    "register_failed": "Kayıt başarısız oldu, lütfen tekrar dene.",
+    "bracket_section_title": "Braket Durumu",
+    "round_progress": "Tur {current}/{total}",
+    "did_not_participate": "Bu turnuvaya katılmadın.",
+    "opponent_label": "Rakip: {name}",
+    "bot_opponent_name": "{name} (Bot)",
+    "next_match_in": "Sonraki maça {time} kaldı.",
+    "waiting_next_round": "Sonraki tur bekleniyor...",
+    "result_win": "{opponent} rakibini {score} yendin!",
+    "result_loss": "{opponent} rakibine {score} kaybettin.",
+    "finished_section_title": "Turnuva Sonucu",
+    "no_one_registered": "Bu hafta hiç kayıt olmadığı için turnuva düzenlenmedi.",
+    "champion_banner": "Tebrikler, turnuvanın şampiyonu sensin!",
+    "runner_up_banner": "Turnuvayı ikinci bitirdin. Şampiyon: {name}.",
+    "eliminated_round": "{round}. turda elendin.",
+    "champion_of_season": "Bu haftanın şampiyonu: {name}",
+    "reward_claimed": "Ödül paketin hesabına eklendi.",
+    "claim_reward_button": "Ödül Paketini Al",
+    "countdown_days": "{days}g {hours}s",
+    "countdown_hours": "{hours}s {minutes}dk"
+  }
+}

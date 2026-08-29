@@ -1,0 +1,65 @@
+name: tactic_master
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management / DI
+  flutter_riverpod: ^2.6.1
+
+  # Routing
+  go_router: ^15.1.2
+
+  # Localization (JSON based, Turkish first, extensible)
+  easy_localization: ^3.0.7
+
+  # Firebase
+  firebase_core: ^3.13.0
+  firebase_auth: ^5.5.2
+  cloud_firestore: ^5.6.6
+  firebase_storage: ^12.4.4
+  firebase_app_check: ^0.3.2
+  google_sign_in: ^6.3.0
+
+  # In-app purchases (Google Play Billing)
+  in_app_purchase: ^3.2.2
+
+  # HTTP calls to the Cloudflare Worker that validates real-money Google
+  # Play purchases (project doc section 12) — this project runs on
+  # Firebase's free Spark plan (no Cloud Functions, see
+  # functions/src/index.ts's header comment), so that one server-
+  # authoritative endpoint lives outside Firebase instead.
+  http: ^1.2.2
+
+  # Intro video playback
+  video_player: ^2.9.5
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  shared_preferences: ^2.5.5
+  firebase_auth_mocks: ^0.14.1
+  fake_cloud_firestore: ^3.1.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/lang/
+    - assets/videos/
+    - assets/images/packs/
+    - assets/images/trophies/
+    - assets/images/players/
+    - assets/images/logo_designs/
+    - assets/images/kit_patterns/
+    - assets/images/branding/
+    - assets/images/onboarding/
