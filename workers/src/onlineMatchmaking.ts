@@ -1,5 +1,5 @@
 // EN: Faz 16 — the online matchmaking algorithm: FIFO pairing (oldest
-//     waiting club gets matched first, no skill-based window — Claude's
+//     waiting club gets matched first, no skill-based window — the developer's
 //     placeholder per the project plan, simple enough to reason about for
 //     a first version and easy to replace with rating-bucketed matching
 //     later without touching anything else). One HTTP call
@@ -17,7 +17,7 @@
 //     online_match_repository.dart).
 // TR: Faz 16 — online eşleştirme algoritması: FIFO eşleştirme (en uzun
 //     bekleyen kulüp önce eşleşir, yetenek bazlı bir pencere yok — proje
-//     planına göre Claude'un yer tutucusu, ilk sürüm için akıl yürütmesi
+//     planına göre geliştiricinin yer tutucusu, ilk sürüm için akıl yürütmesi
 //     yeterince basit ve başka hiçbir şeye dokunmadan ileride rating'e
 //     göre gruplanmış eşleştirmeyle değiştirilmesi kolay). Tek bir HTTP
 //     çağrısı (POST /joinOnlineQueue, bkz. index.ts) ya:
@@ -37,14 +37,14 @@ import { commit, getDocumentFields, queryOldestQueueEntries } from "./firestoreR
 import { simulateOnlineMatch, TeamMatchStats } from "./onlineMatchEngine";
 
 /// EN: A win crossing a multiple of this many online wins earns the club
-/// one online_tournament trophy count. Claude's placeholder per the
+/// one online_tournament trophy count. The developer's placeholder per the
 /// project plan ("trophies.onlineCount'un gerçek bir hedef olması") — no
 /// structured tournament bracket exists yet, so this milestone-based
 /// approach is the simplest thing that makes onlineCount a real,
 /// server-authoritative target instead of permanently stuck at 0.
 /// TR: Bu sayının katı olan bir online galibiyet sayısını geçmek, kulübe
 /// bir online_tournament kupa sayısı kazandırır. Proje planına göre
-/// Claude'un yer tutucusu ("trophies.onlineCount'un gerçek bir hedef
+/// geliştiricinin yer tutucusu ("trophies.onlineCount'un gerçek bir hedef
 /// olması") — henüz yapılandırılmış bir turnuva braketi yok, bu yüzden bu
 /// dönüm-noktası-bazlı yaklaşım, onlineCount'u kalıcı olarak 0'da takılı
 /// kalmak yerine gerçek, server-authoritative bir hedef yapan en basit

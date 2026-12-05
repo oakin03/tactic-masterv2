@@ -1,37 +1,63 @@
-# Tactic Master
+# Tactic Master v2
 
-Türkçe bir futbol menajerlik oyunu. Flutter + Firebase (Spark/ücretsiz plan) + tek bir
-Cloudflare Worker (sadece gerçek para doğrulaması için — bkz. `workers/README.md`).
+Mobile football manager game built with **Flutter and Firebase**, the successor of
+[tactic-master](https://github.com/oakin03/tactic-master) (React Native).
+Players build their club, train and line up their squad, play league seasons and tournaments, and compete in online matches.
 
-## Kurulum notları (hesabınızla ilgili, elle yapılması gereken adımlar)
+## Features
+- **Club:** onboarding, club identity (crest and kit), club overview, history and trophies
+- **Squad:** procedurally generated players with attributes, training and facilities
+- **Matches:** match engine with momentum and match statistics, fixtures and league seasons
+- **Tactics:** lineup and formation management
+- **Online:** online matches, matchmaking and tournaments
+- **Progression:** achievements, daily rewards and a season pass
+- **Shop:** in-game currency and packs. Real-money purchases are verified server-side by a Cloudflare Worker
+- **Security:** Firestore security rules with tests, Firebase App Check (Play Integrity in release builds)
 
-### 1. Cloudflare Worker (gerçek parayla elmas satın alma)
+## Tech stack
+| Area | Technologies |
+|---|---|
+| App | Flutter, Dart |
+| Backend | Firebase (Firestore, App Check), Cloudflare Workers (TypeScript) |
+| Quality | Flutter tests, Firestore rules tests, GitHub Actions CI |
 
-`workers/README.md`'deki adımları izleyin: Cloudflare hesabı (kart istemez), bir GCP servis
-hesabı, ve (gerçek satın almaları test etmeye hazır olduğunuzda) Play Console bağlantısı.
-Worker deploy edildikten sonra URL'ini
-`lib/features/shop/data/wallet_reward_config.dart`'taki `iapWorkerBaseUrl`'e yazın.
+## Project structure
+```
+lib/core/          Shared utilities
+lib/features/      Feature modules (club, match, player, tactics, training, tournament, online_match, shop, season_pass, ...)
+workers/           Cloudflare Worker: purchase verification, online match engine, matchmaking, tournaments
+firestore.rules    Firestore security rules (tested in firestore-tests/)
+test/              Flutter tests
+docs/SETUP_NOTES.md  Account-specific setup steps (Cloudflare, App Check)
+```
 
-### 2. Firebase App Check (Faz 9 — güvenlik sertleştirme)
+## Getting started
+```bash
+flutter pub get
+flutter run
+```
+Firebase, Cloudflare Worker and App Check configuration steps are in [`docs/SETUP_NOTES.md`](docs/SETUP_NOTES.md) and [`workers/README.md`](workers/README.md).
 
-Debug build'ler (emülatör/gerçek cihazda `flutter run`) App Check'in **debug provider**'ını
-kullanır. Bunu tamamen çalışır hale getirmek için:
+---
 
-1. **Önce App Check API'sini etkinleştirin** (ücretsiz, Blaze gerekmez — sadece bir GCP API
-   açma işlemi):
-   https://console.developers.google.com/apis/api/firebaseappcheck.googleapis.com/overview?project=353418587223
-   adresinde **Enable**'a tıklayın. Bu yapılmadan uygulama şu hatayı loglar: "Firebase App
-   Check API has not been used in project ... or it is disabled" ve her token isteği
-   placeholder bir token'a düşer (Firestore erişimini bloklamaz, sadece App Check'i
-   işlevsiz bırakır).
-2. Firestore'da App Check enforcement'ı açmadan önce, her yeni debug build'in konsola
-   yazdırdığı debug token'ı Firebase Console'a eklemeniz gerekir: uygulamayı çalıştırın,
-   logcat'te `Enter this debug secret into the allow list...` satırını bulun (Flutter/Android
-   SDK bunu otomatik yazdırır).
-3. https://console.firebase.google.com/project/tactic-master-4492b/appcheck adresinde
-   uygulamanızı seçin → **Manage debug tokens** → token'ı yapıştırın.
-4. Uygulama Play Store'a yayınlandığında `lib/main.dart`'taki provider zaten otomatik olarak
-   **Play Integrity**'ye geçer (`kDebugMode` kontrolü) — ek bir kod değişikliği gerekmez.
-5. Ancak App Check **enforcement**'ı (Firestore ayarlarından "Enforce" anahtarı) sadece siz
-   yukarıdaki adımları tamamladıktan sonra elle açın — önce açarsanız kayıtsız hiçbir client
-   (debug token eklenmemiş cihazlar dahil) Firestore'a erişemez.
+# Tactic Master v2
+
+**Flutter ve Firebase** ile geliştirilmiş mobil futbol menajerlik oyunu. React Native ile yazılan [tactic-master](https://github.com/oakin03/tactic-master) projesinin devamı.
+Oyuncular kulüplerini kuruyor, kadrolarını çalıştırıp sahaya diziyor, lig sezonları ve turnuvalar oynuyor, çevrim içi maçlarda yarışıyor.
+
+## Özellikler
+- **Kulüp:** ilk kurulum, kulüp kimliği (arma ve forma), kulüp özeti, geçmiş ve kupalar
+- **Kadro:** özellikleri prosedürel olarak üretilen oyuncular, antrenman ve tesisler
+- **Maçlar:** momentum ve istatistik içeren maç motoru, fikstür ve lig sezonları
+- **Taktik:** kadro ve diziliş yönetimi
+- **Çevrim içi:** online maçlar, eşleştirme ve turnuvalar
+- **İlerleme:** başarımlar, günlük ödüller ve sezon bileti
+- **Mağaza:** oyun içi para ve paketler. Gerçek parayla yapılan satın almalar bir Cloudflare Worker üzerinden sunucu tarafında doğrulanıyor
+- **Güvenlik:** testleri yazılmış Firestore güvenlik kuralları ve Firebase App Check
+
+## Çalıştırma
+```bash
+flutter pub get
+flutter run
+```
+Firebase, Cloudflare Worker ve App Check kurulum adımları [`docs/SETUP_NOTES.md`](docs/SETUP_NOTES.md) dosyasında.

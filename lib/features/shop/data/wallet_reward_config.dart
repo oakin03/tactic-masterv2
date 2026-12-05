@@ -1,5 +1,5 @@
 // EN: Placeholder wallet-related constants (project doc sections 10/12).
-//     Match rewards are Claude's placeholder per the project plan — tune
+//     Match rewards are the developer's placeholder per the project plan — tune
 //     after playtesting. [iapWorkerBaseUrl] is the deployed Cloudflare
 //     Worker's URL (see workers/README.md for how to deploy it and get
 //     this value) — until it's filled in, real-money purchases will fail
@@ -7,7 +7,7 @@
 //     Cloudflare account setup that only the project owner can do (see
 //     workers/README.md).
 // TR: Cüzdanla ilgili yer tutucu sabitler (proje dokümanı bölüm 10/12).
-//     Maç ödülleri proje planına göre Claude'un yer tutucusudur — playtest
+//     Maç ödülleri proje planına göre geliştiricinin yer tutucusudur — playtest
 //     sonrası ince ayar yapılacak. [iapWorkerBaseUrl], dağıtılmış
 //     Cloudflare Worker'ın URL'sidir (nasıl dağıtılacağı ve bu değerin
 //     nasıl alınacağı için bkz. workers/README.md) — doldurulana kadar

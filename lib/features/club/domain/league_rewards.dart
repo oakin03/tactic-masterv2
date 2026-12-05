@@ -2,7 +2,7 @@
 //     18, project owner spec: "Lig ödüllerinde paketler ve elmaslar olmalı"
 //     — league rewards should visibly include packs and diamonds, not just
 //     a silent promotion). Scales with the league type being left (a
-//     Platinum-season win pays far more than a Bronze one) — Claude's
+//     Platinum-season win pays far more than a Bronze one) — the developer's
 //     placeholder multipliers per the project plan, to be tuned after user
 //     playtesting like every other formula in this codebase. Wired into
 //     LeagueSeasonService._settleSeason, which already knows the exact
@@ -13,7 +13,7 @@
 //     — lig ödülleri, sessiz bir terfinin ötesinde görünür şekilde paket ve
 //     elmas içermeli). Terk edilen lig tipiyle ölçeklenir (bir Platin
 //     sezonu kazanmak bir Bronz'dan çok daha fazlasını öder) — bu koddaki
-//     her diğer formül gibi, proje planına göre Claude'un yer tutucu
+//     her diğer formül gibi, proje planına göre geliştiricinin yer tutucu
 //     çarpanları, kullanıcı playtest'i sonrası ince ayar yapılacak.
 //     LeagueSeasonService._settleSeason'a bağlanır, ki o zaten
 //     [LeagueSeason.sortedStandings]'ten tam 0-indeksli final [rank]'ı

@@ -18,7 +18,7 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# Claude Code local session/tooling state (machine-specific, not project config)
+# Local AI assistant / editor tooling state (machine-specific)
 .claude/
 
 # The .vscode folder contains launch configuration and tasks you configure in

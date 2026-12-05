@@ -12,12 +12,12 @@ import 'dart:math';
 // EN: Faz 18 — expanded with foreign first/last names alongside the
 //     original Turkish pool (project owner spec: "yabancı isimleri de
 //     koyacağız... bu listeyi şimdilik sen oluşturabilirsin ilerde ben
-//     değiştiririm" — a placeholder list Claude may draft, the project
+//     değiştiririm" — a placeholder list the developer may draft, the project
 //     owner will replace/expand it later).
 // TR: Faz 18 — orijinal Türkçe havuzun yanına yabancı ad/soyadlarla
 //     genişletildi (proje sahibi talimatı: "yabancı isimleri de
 //     koyacağız... bu listeyi şimdilik sen oluşturabilirsin ilerde ben
-//     değiştiririm" — Claude'un taslak olarak hazırlayabileceği, proje
+//     değiştiririm" — geliştiricinin taslak olarak hazırlayabileceği, proje
 //     sahibinin ileride değiştireceği/genişleteceği bir yer tutucu liste).
 const firstNamePool = [
   // Turkish
