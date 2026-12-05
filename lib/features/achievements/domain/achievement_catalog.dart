@@ -13,7 +13,7 @@
 //     same reasoning as pack_catalog.dart/season_pass_catalog.dart (no
 //     server to keep numbers secret from, this project has no Cloud
 //     Functions). Diamond reward amounts scale with how hard each tier is to
-//     reach and are the developer's placeholder per the project plan, tuned after
+//     reach and are Claude's placeholder per the project plan, tuned after
 //     user playtesting.
 // TR: Oyundaki her başarının statik kataloğu (proje sahibi talimatı:
 //     "başarılar ekranı ekleyeceğiz örneğin 10 gol at, 100 gol at diye
@@ -29,7 +29,7 @@
 //     sabit Dart sabitleri, pack_catalog.dart/season_pass_catalog.dart ile
 //     aynı gerekçe (sayıları gizleyecek bir sunucu yok, bu projenin Cloud
 //     Functions'ı yok). Elmas ödül miktarları her kademeye ulaşmanın ne
-//     kadar zor olduğuna göre ölçeklenir ve proje planına göre geliştiricinin
+//     kadar zor olduğuna göre ölçeklenir ve proje planına göre Claude'un
 //     yer tutucusudur, kullanıcı playtest'i sonrası ince ayar yapılacak.
 import 'models/achievement.dart';
 

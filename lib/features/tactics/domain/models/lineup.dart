@@ -28,10 +28,10 @@ import 'pressing_intensity.dart';
 import 'team_aggression.dart';
 
 /// EN: Maximum number of squad players that may sit on the explicit bench;
-/// everyone else not in the starting XI falls to reserve. The developer's
+/// everyone else not in the starting XI falls to reserve. Claude's
 /// placeholder per the project plan (user asked for exactly 10).
 /// TR: Açık yedek listesinde oturabilecek azami kadro oyuncusu sayısı; ilk
-/// 11'de olmayan herkes rezerve düşer. Proje planına göre geliştiricinin yer
+/// 11'de olmayan herkes rezerve düşer. Proje planına göre Claude'un yer
 /// tutucusu (kullanıcı tam olarak 10 istedi).
 const benchSlotCount = 10;
 

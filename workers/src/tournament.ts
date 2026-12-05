@@ -180,7 +180,7 @@ export const MAX_WRITES_PER_TRANSITION = 480;
 /// kapasitesine hiç bağlı olmadığından bu bir risk değil.
 export const MAX_BRACKET_SIZE = 16384;
 
-/// EN: the developer's placeholder reward amounts per the project plan — tune
+/// EN: Claude's placeholder reward amounts per the project plan — tune
 /// after playtesting, same status as every other numeric constant in this
 /// codebase. The winner's reward is deliberately much bigger than the
 /// runner-up's. The "guaranteed player pack" half of the reward is rolled
@@ -192,7 +192,7 @@ export const MAX_BRACKET_SIZE = 16384;
 /// client from ever granting itself (diamonds) or which should be
 /// server-authoritative for a competitive reward (softCurrency here), is
 /// granted from this Worker.
-/// TR: Proje planına göre geliştiricinin yer tutucu ödül miktarları — playtest
+/// TR: Proje planına göre Claude'un yer tutucu ödül miktarları — playtest
 /// sonrası ince ayar yapılacak, bu koddaki her diğer sayısal sabitle aynı
 /// statü. Kazananın ödülü bilerek ikincinin ödülünden çok daha büyük.
 /// Ödülün "garanti oyuncu paketi" yarısı bunun yerine CLIENT-SIDE zar atılır

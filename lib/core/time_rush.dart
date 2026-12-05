@@ -29,14 +29,14 @@ const kAdsEnabled = false;
 /// EN: Diamond cost to instantly finish a pending timer, scaled by how much
 /// time is actually left — 1 diamond per 5 minutes remaining (rounded up),
 /// clamped to a sane [1, 200] range so a freshly-started multi-hour timer
-/// doesn't demand an absurd diamond count. The developer's placeholder rate per the
+/// doesn't demand an absurd diamond count. Claude's placeholder rate per the
 /// project plan, to be tuned after user playtesting like every other
 /// formula in this codebase.
 /// TR: Bekleyen bir sayacı anında bitirmenin elmas maliyeti, gerçekte ne
 /// kadar süre kaldığına göre ölçeklenir — kalan her 5 dakika için 1 elmas
 /// (yukarı yuvarlanır), makul bir [1, 200] aralığına sınırlanır, böylece
 /// yeni başlamış çok saatlik bir sayaç saçma bir elmas sayısı istemez. Bu
-/// koddaki her diğer formül gibi, proje planına göre geliştiricinin yer tutucu
+/// koddaki her diğer formül gibi, proje planına göre Claude'un yer tutucu
 /// oranı, kullanıcı playtest'i sonrası ince ayar yapılacak.
 int diamondsToRush(Duration remaining) {
   if (remaining <= Duration.zero) return 0;

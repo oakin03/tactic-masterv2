@@ -1,7 +1,7 @@
 // EN: Faz 12 — a pure, deterministic function driving the live match
 //     screen's "goal probability" momentum bar (replaces the old bouncing-
 //     ball pitch animation). This is NOT a real win-probability model: like
-//     every other number in MatchEngine, it's the developer's placeholder per the
+//     every other number in MatchEngine, it's Claude's placeholder per the
 //     project plan (section 17) — a smoothed random walk, seeded by the
 //     fixture so it's reproducible, gently biased toward the stronger side
 //     via [strengthDiff]. Returns the home side's share of momentum in
@@ -9,7 +9,7 @@
 // TR: Faz 12 — canlı maç ekranının "gol olasılığı" momentum barını süren saf,
 //     deterministik bir fonksiyon (eski zıplayan-top saha animasyonunun
 //     yerini alır). Bu GERÇEK bir kazanma-olasılığı modeli DEĞİL:
-//     MatchEngine'deki her sayı gibi, proje planına (bölüm 17) göre geliştiricinin
+//     MatchEngine'deki her sayı gibi, proje planına (bölüm 17) göre Claude'un
 //     yer tutucusu — fikstürle tohumlanmış (tekrarlanabilir olması için),
 //     [strengthDiff] ile daha güçlü tarafa hafifçe yanlı, yumuşatılmış bir
 //     rastgele yürüyüş. Ev sahibi tarafın momentum payını [0, 100] aralığında

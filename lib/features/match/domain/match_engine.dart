@@ -1,12 +1,12 @@
 // EN: Offline match simulation engine — placeholder mathematics per the
 //     project plan (section 17): the user defined *what* should influence a
-//     match (squad strength, randomness), the developer designs the *exact*
+//     match (squad strength, randomness), Claude designs the *exact*
 //     formulas here, to be tuned after user playtesting. Runs entirely
 //     client-side because offline match outcomes only affect the playing
 //     user (see project plan's security architecture, section 5).
 // TR: Offline maç simülasyon motoru — proje planına (bölüm 17) göre yer
 //     tutucu matematik: kullanıcı bir maçı NELERİN etkilemesi gerektiğini
-//     tanımladı (kadro gücü, rastgelelik), kesin formülleri burada the developer
+//     tanımladı (kadro gücü, rastgelelik), kesin formülleri burada Claude
 //     tasarlıyor, kullanıcı playtest'i sonrası ince ayar yapılacak. Tamamen
 //     client-side çalışır çünkü offline maç sonuçları sadece oynayan
 //     kullanıcıyı etkiler (bkz. proje planının güvenlik mimarisi, bölüm 5).
@@ -286,12 +286,12 @@ class MatchEngine {
 
   /// EN: Faz 17 — [TeamAggression] ("Sertlik") placeholder multipliers for
   /// card frequency and fouls: harder tackling teams pick up (and commit)
-  /// more of both. The developer's placeholder per the project plan, to be tuned
+  /// more of both. Claude's placeholder per the project plan, to be tuned
   /// after user playtesting like every other formula in this file.
   /// TR: Faz 17 — kart sıklığı ve faul için [TeamAggression] ("Sertlik") yer
   /// tutucu çarpanları: daha sert müdahale eden takımlar ikisinden de daha
   /// fazla alır (ve yapar). Bu dosyadaki diğer her formül gibi, proje
-  /// planına göre geliştiricinin yer tutucusu, kullanıcı playtest'i sonrası ince
+  /// planına göre Claude'un yer tutucusu, kullanıcı playtest'i sonrası ince
   /// ayar yapılacak.
   double _cardMultiplier(TeamAggression aggression) => switch (aggression) {
         TeamAggression.gentle => 0.6,

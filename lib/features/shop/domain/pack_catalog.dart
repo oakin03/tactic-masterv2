@@ -8,7 +8,7 @@
 //     config already lives as Dart constants in this project (e.g.
 //     _strengthRangeByLeagueType in league_season_service.dart,
 //     _starterSquadComposition in squad_repository.dart). The exact
-//     costs/odds are the developer's placeholder per the project plan — tune
+//     costs/odds are Claude's placeholder per the project plan — tune
 //     after playtesting.
 // TR: Statik paket/oran kataloğu (proje dokümanı bölüm 9 — gacha oyuncu
 //     paketleri). Bir Firestore koleksiyonu yerine sabit Dart sabitleri:
@@ -21,7 +21,7 @@
 //     yaşamasıyla tutarlı (örn. league_season_service.dart'taki
 //     _strengthRangeByLeagueType, squad_repository.dart'taki
 //     _starterSquadComposition). Kesin maliyetler/oranlar proje planına
-//     göre geliştiricinin yer tutucusudur — playtest sonrası ince ayar
+//     göre Claude'un yer tutucusudur — playtest sonrası ince ayar
 //     yapılacak.
 import '../../club/domain/models/league_type.dart';
 import 'models/pack_offer.dart';

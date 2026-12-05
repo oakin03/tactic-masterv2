@@ -11,7 +11,7 @@
 //     on the client side for why no new client-side model was needed). The
 //     two engines don't need to be bit-identical — they're independent
 //     simulations for two different features (offline solo play vs. online
-//     PvP) that happen to share a similar placeholder shape, same "the developer's
+//     PvP) that happen to share a similar placeholder shape, same "Claude's
 //     placeholder math, tuned after playtesting" status as everywhere else.
 // TR: Faz 16 — server-authoritative online maç simülasyonu. Ana uygulamanın
 //     lib/features/match/domain/match_engine.dart'ının skor/istatistik
@@ -26,7 +26,7 @@
 //     olarak bu (yeni bir client-side model gerekmediği için client
 //     tarafında online_match_repository.dart'a bakın). İki motorun bit
 //     bit aynı olmasına gerek yok — bu projedeki her yerdeki aynı
-//     "geliştiricinin yer tutucu matematiği, playtest sonrası ince ayar
+//     "Claude'un yer tutucu matematiği, playtest sonrası ince ayar
 //     yapılacak" statüsüyle, benzer bir yer tutucu şekli paylaşan iki farklı
 //     özellik (offline tek kişilik oyun vs. online PvP) için bağımsız
 //     simülasyonlardır.

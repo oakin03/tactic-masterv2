@@ -4,7 +4,7 @@
 //     with. Hardcoded Dart constants rather than Firestore, same reasoning
 //     as pack_catalog.dart (no server to keep numbers secret from, this
 //     project has no Cloud Functions — see functions/src/index.ts). Reward
-//     amounts are the developer's placeholder per the project plan, tuned after
+//     amounts are Claude's placeholder per the project plan, tuned after
 //     user playtesting; deliberately softCurrency-only (never diamonds) on
 //     BOTH tracks, including premium — a season-pass reward is a client
 //     write, and the wallet rule in firestore.rules never lets a client
@@ -18,7 +18,7 @@
 //     Firestore yerine sabit Dart sabitleri, pack_catalog.dart ile aynı
 //     gerekçe (sayıları gizleyecek bir sunucu yok, bu projenin Cloud
 //     Functions'ı yok — bkz. functions/src/index.ts). Ödül miktarları
-//     proje planına göre geliştiricinin yer tutucusudur, kullanıcı playtest'i
+//     proje planına göre Claude'un yer tutucusudur, kullanıcı playtest'i
 //     sonrası ince ayar yapılacak; bilerek HER İKİ hatta da (premium dahil)
 //     sadece softCurrency — asla diamonds değil — bir pass ödülü bir client
 //     yazmasıdır, ve firestore.rules'daki wallet kuralı bir client

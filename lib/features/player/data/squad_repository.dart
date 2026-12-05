@@ -8,7 +8,7 @@
 //     opponent to be unfair to, so a self-edited squad only affects the
 //     editor's own single-player games. The exact rating/age/stamina ranges
 //     are placeholder values for a brand-new Bronze-league club; per the
-//     project plan, the developer owns tuning these numbers later based on
+//     project plan, Claude owns tuning these numbers later based on
 //     playtesting, not the initial pick.
 // TR: Bir kulübün kadrosunu canlı bir stream olarak okur ve ilk kurulumda
 //     taze bir kulübe bir kerelik başlangıç kadrosu üretir (proje dokümanı
@@ -21,7 +21,7 @@
 //     kendi tek oyunculu maçlarını etkiler. Buradaki rating/yaş/kondisyon
 //     aralıkları yepyeni bir Bronze ligi kulübü için yer tutucu değerlerdir;
 //     proje planına göre bu sayıların asıl ince ayarı ilk seçim değil,
-//     geliştiricinin playtest sonrası yapacağı iyileştirmedir.
+//     Claude'un playtest sonrası yapacağı iyileştirmedir.
 import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';

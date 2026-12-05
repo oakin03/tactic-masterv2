@@ -64,10 +64,10 @@ class SeasonEndResult {
 }
 
 /// EN: Placeholder AI-strength ranges per league type, so higher leagues
-/// field tougher rivals — the developer's placeholder per the project plan.
+/// field tougher rivals — Claude's placeholder per the project plan.
 /// TR: Daha yüksek liglerin daha zorlu rakiplerle oynaması için lig türü
 /// başına yer tutucu yapay zeka güç aralıkları — proje planına göre
-/// geliştiricinin yer tutucusu.
+/// Claude'un yer tutucusu.
 const _strengthRangeByLeagueType = <LeagueType, (int min, int max)>{
   LeagueType.bronze: (50, 65),
   LeagueType.silver: (58, 72),

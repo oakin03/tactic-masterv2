@@ -1,13 +1,13 @@
 // EN: Per-team and combined match statistics (project doc section 4's
 //     tracked stats: possession, shots, shots on target, xG, fouls, cards,
 //     offside, corners — explicitly no saves/kurtarış). Placeholder numbers
-//     are produced by MatchEngine for now; the exact formulas are the developer's
+//     are produced by MatchEngine for now; the exact formulas are Claude's
 //     to refine after playtesting, per the project plan.
 // TR: Takım bazlı ve birleşik maç istatistikleri (proje dokümanı bölüm
 //     4'teki takip edilen istatistikler: top hakimiyeti, şut, isabetli şut,
 //     xG, faul, kartlar, ofsayt, korner — açıkça kurtarış YOK). Şimdilik yer
 //     tutucu sayılar MatchEngine tarafından üretiliyor; kesin formüller
-//     proje planına göre playtest sonrası geliştiricinin iyileştireceği şey.
+//     proje planına göre playtest sonrası Claude'un iyileştireceği şey.
 class TeamMatchStats {
   const TeamMatchStats({
     required this.possession,

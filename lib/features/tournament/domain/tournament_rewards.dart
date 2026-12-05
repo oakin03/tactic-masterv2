@@ -12,7 +12,7 @@
 //     TournamentRepository.claimRewardPack, which reuses this codebase's
 //     existing generateAttributes/generateRandomName helpers (the same ones
 //     LeagueSeasonService._rollRewardPlayer uses) rather than inventing a
-//     third player-generation path. The developer's placeholder numbers per the
+//     third player-generation path. Claude's placeholder numbers per the
 //     project plan — tune after playtesting, same status as every other
 //     formula in this codebase. The winner's reward is deliberately much
 //     bigger than the runner-up's.
@@ -32,7 +32,7 @@
 //     LeagueSeasonService._rollRewardPlayer'ın kullandıkları) üçüncü bir
 //     oyuncu-üretim yolu icat etmek yerine yeniden kullanan
 //     TournamentRepository.claimRewardPack'e bakın. Proje planına göre
-//     geliştiricinin yer tutucu sayıları — playtest sonrası ince ayar
+//     Claude'un yer tutucu sayıları — playtest sonrası ince ayar
 //     yapılacak, bu koddaki her diğer formülle aynı statü. Kazananın ödülü
 //     bilerek ikincinin ödülünden çok daha büyük.
 import 'dart:math';

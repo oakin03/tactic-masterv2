@@ -8,7 +8,7 @@
 //     from attributes and risking a rebalance of every league/pack tuning
 //     number in this project, attributes are generated to CORRELATE with
 //     the already-rolled rating: primary attributes for the position roll
-//     above it, secondary ones roll below it. The developer's placeholder offsets/
+//     above it, secondary ones roll below it. Claude's placeholder offsets/
 //     spreads per the project plan, to be tuned after user playtesting like
 //     every other formula in this codebase.
 // TR: Bir oyuncunun zaten var olan [overallRating]'i etrafında, mevkiye
@@ -22,7 +22,7 @@
 //     dengeleme riski almak yerine, özellikler zaten atılmış olan ratingle
 //     KORELE olacak şekilde üretilir: mevki için birincil özellikler
 //     ratingin üstüne, ikincil olanlar altına yuvarlanır. Bu koddaki her
-//     diğer formül gibi, proje planına göre geliştiricinin yer tutucu
+//     diğer formül gibi, proje planına göre Claude'un yer tutucu
 //     ofsetleri/yayılımları, kullanıcı playtest'i sonrası ince ayar
 //     yapılacak.
 import 'dart:math';
